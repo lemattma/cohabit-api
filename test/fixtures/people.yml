@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+darth_vadar:
+  first_name: Darth
+  last_name: Vadar
+  gender: Male
+  weapon: Lightsaber
+  vehicle: Tiefighter
+  species: Human
+
+chewbacca:
+  first_name: Chewbacca
+  last_name:
+  gender: Male
+  weapon: Bowcaster
+  vehicle: Millennium Falcon
+  species: Wookie

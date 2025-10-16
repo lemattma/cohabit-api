@@ -1,24 +1,20 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Development Journey
 
-Things you may want to cover:
+```bash
+brew install rbenv
 
-* Ruby version
+rbenv install -l | grep -v - | tail -1
+rbenv install 3.4.5
 
-* System dependencies
+gem install bundle
+gem install rails
 
-* Configuration
+rails new cohabit-api --api -d postgresql
 
-* Database creation
+rails g model Person first_name:string! last_name:string gender:string! weapon:string vehicle:string species:string!
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+rails db:create
+rails db:migrate
+```
