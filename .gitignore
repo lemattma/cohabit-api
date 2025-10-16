@@ -30,3 +30,6 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+# Ignore db-data directory (docker compose volume)
+/db-data
