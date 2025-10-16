@@ -13,8 +13,11 @@ gem install rails
 
 rails new cohabit-api --api -d postgresql
 
-rails g model Person first_name:string! last_name:string gender:string! weapon:string vehicle:string species:string!
-
 rails db:create
+
+rails g model Person first_name:string! last_name:string gender:string! weapon:string vehicle:string species:string!
 rails db:migrate
+
+rails g model Location name:string!
+rails g model Affiliation name:string!
 ```
