@@ -1,8 +1,39 @@
 # Omakase Ruby styling for Rails
-inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
 
+AllCops:
+  Exclude:
+    - 'db/schema.rb'
+    - 'db/migrate/**/*'
 # Overwrite or add rules to create your own house style
 #
 # # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
 # Layout/SpaceInsideArrayLiteralBrackets:
 #   Enabled: false
+
+# Enable indentation rules that are disabled in omakase
+Layout/IndentationWidth:
+  Enabled: true
+
+# Layout/IndentationConsistency:
+#   Enabled: true
+
+Layout/MultilineMethodCallIndentation:
+  Enabled: true
+
+# multiple consecutive blank lines
+Layout/EmptyLines:
+  Enabled: true
+
+# Ensure multiline blocks put `end` on its own line
+Layout/BlockEndNewline:
+  Enabled: true
+
+# Ensure newline after `do` for multiline blocks
+Layout/MultilineBlockLayout:
+  Enabled: true
+
+# Align block starts/ends correctly
+Layout/BlockAlignment:
+  Enabled: true

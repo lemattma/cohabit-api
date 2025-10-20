@@ -72,7 +72,6 @@ RSpec.describe CsvImporterService, type: :service do
         expect(obi_wan.last_name).to eq("Kenobi")
         expect(obi_wan.gender).to eq("male")
 
-
         # Verify locations were created
         expect(Location.count).to eq(5)
         expect(Location.pluck(:name)).to include("Death Star")
