@@ -6,6 +6,10 @@ class Person < ApplicationRecord
   has_many :person_affiliations, dependent: :destroy
   has_many :affiliations, through: :person_affiliations
 
+  validates :first_name, :species, :gender, presence: true
+  validates :last_name, presence: true, allow_blank: true
+  validates :gender, inclusion: { in: %w[Male Female Other] }
+
   def location_names
     locations.map(&:name).join(", ")
   end

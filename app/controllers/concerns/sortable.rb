@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Sortable
   extend ActiveSupport::Concern
 
@@ -9,7 +11,7 @@ module Sortable
       field, direction = parse_sort_param(params[:sortBy])
       return collection unless allowed_sort_fields.include?(field)
 
-      collection.order("#{field} #{direction}")
+      collection.order(field => direction)
     end
 
     def parse_sort_param(sort_param)

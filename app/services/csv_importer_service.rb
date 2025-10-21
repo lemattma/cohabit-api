@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "csv"
 
 class CsvImporterService
@@ -11,12 +13,15 @@ class CsvImporterService
   def call
     return { success: true, imported: 0, failed: 0, errors: [] } if @file.nil?
 
-    begin
-      CSV.foreach(@file, headers: true).with_index(1) do |row, row_number|
-        import_row(row, row_number)
+    ActiveRecord::Base.transaction do
+      begin
+        CSV.foreach(@file, headers: true).with_index(1) do |row, row_number|
+          import_row(row, row_number)
+        end
+      rescue CSV::MalformedCSVError => e
+        @errors << { row: 0, message: "Invalid CSV format: #{e.message}" }
+        raise ActiveRecord::Rollback
       end
-    rescue CSV::MalformedCSVError => e
-      @errors << { row: 0, message: "Invalid CSV format: #{e.message}" }
     end
 
     {
@@ -47,9 +52,9 @@ class CsvImporterService
             vehicle: row["Vehicle"]
           )
 
-        # Associate person with locations and affiliations
-        person.locations << locations
-        person.affiliations << affiliations
+        # Associate person with locations and affiliations using new associations
+        person.locations = locations
+        person.affiliations = affiliations
 
         @imported += 1
       rescue ActiveRecord::RecordInvalid => e

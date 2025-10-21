@@ -163,7 +163,7 @@ RSpec.describe CsvImporterService, type: :service do
         # Verify error details
         error = result[:errors].first
         expect(error[:row]).to eq(2)  # Chewbacca is on row 2
-        expect(error[:message]).to include("null value in column")
+        expect(error[:message]).to include("Gender can't be blank")
       end
 
       it "handles malformed csv" do
