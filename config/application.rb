@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative "boot"
 
 require "rails/all"
@@ -28,5 +30,15 @@ module CohabitApi
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # CORS configuration
+    config.allowed_origins = case Rails.env
+    when "development"
+      [ "http://localhost:5173", "http://localhost:3000" ]
+    when "test"
+      [ "http://localhost:5173" ]
+    else
+      [ ENV.fetch("ALLOWED_ORIGINS", "https://yourdomain.com") ]
+    end
   end
 end
