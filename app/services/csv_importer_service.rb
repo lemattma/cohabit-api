@@ -11,7 +11,7 @@ class CsvImporterService
   end
 
   def call
-    return { success: true, imported: 0, failed: 0, errors: [] } if @file.nil?
+    return { success: false, imported: 0, failed: 0, errors: [] } if @file.nil?
 
     ActiveRecord::Base.transaction do
       begin
@@ -25,7 +25,7 @@ class CsvImporterService
     end
 
     {
-      success: @errors.empty?,
+      success: @imported > 0,
       imported: @imported,
       failed: @failed,
       errors: @errors

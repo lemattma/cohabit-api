@@ -155,7 +155,7 @@ RSpec.describe CsvImporterService, type: :service do
         service = CsvImporterService.new(file_path)
         result = service.call
 
-        expect(result[:success]).to be false
+        expect(result[:success]).to be true
         expect(result[:imported]).to eq(2)  # Darth Vader and Yoda should succeed
         expect(result[:failed]).to eq(1)    # Chewbacca should fail (missing gender)
         expect(result[:errors].length).to eq(1)
@@ -195,7 +195,7 @@ RSpec.describe CsvImporterService, type: :service do
         service = CsvImporterService.new(empty_file.path)
         result = service.call
 
-        expect(result[:success]).to be true
+        expect(result[:success]).to be false
         expect(result[:imported]).to eq(0)
         expect(result[:failed]).to eq(0)
         expect(result[:errors]).to be_empty
@@ -207,7 +207,7 @@ RSpec.describe CsvImporterService, type: :service do
         service = CsvImporterService.new(nil)
         result = service.call
 
-        expect(result[:success]).to be true
+        expect(result[:success]).to be false
         expect(result[:imported]).to eq(0)
         expect(result[:failed]).to eq(0)
         expect(result[:errors]).to be_empty
