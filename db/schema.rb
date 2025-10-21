@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_16_210949) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_21_143007) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,23 +21,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_16_210949) do
     t.index ["name"], name: "index_affiliations_on_name"
   end
 
-  create_table "affiliations_people", id: false, force: :cascade do |t|
-    t.bigint "person_id", null: false
-    t.bigint "affiliation_id", null: false
-    t.index ["person_id", "affiliation_id"], name: "index_affiliations_people_on_person_id_and_affiliation_id"
-  end
-
   create_table "locations", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_locations_on_name"
-  end
-
-  create_table "locations_people", id: false, force: :cascade do |t|
-    t.bigint "person_id", null: false
-    t.bigint "location_id", null: false
-    t.index ["person_id", "location_id"], name: "index_locations_people_on_person_id_and_location_id"
   end
 
   create_table "people", force: :cascade do |t|
@@ -52,8 +40,28 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_16_210949) do
     t.index ["first_name", "last_name"], name: "people_search_index"
   end
 
-  add_foreign_key "affiliations_people", "affiliations"
-  add_foreign_key "affiliations_people", "people"
-  add_foreign_key "locations_people", "locations"
-  add_foreign_key "locations_people", "people"
+  create_table "person_affiliations", force: :cascade do |t|
+    t.bigint "person_id", null: false
+    t.bigint "affiliation_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["affiliation_id"], name: "index_person_affiliations_on_affiliation_id"
+    t.index ["person_id", "affiliation_id"], name: "index_person_affiliations_on_person_id_and_affiliation_id", unique: true
+    t.index ["person_id"], name: "index_person_affiliations_on_person_id"
+  end
+
+  create_table "person_locations", force: :cascade do |t|
+    t.bigint "person_id", null: false
+    t.bigint "location_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["location_id"], name: "index_person_locations_on_location_id"
+    t.index ["person_id", "location_id"], name: "index_person_locations_on_person_id_and_location_id", unique: true
+    t.index ["person_id"], name: "index_person_locations_on_person_id"
+  end
+
+  add_foreign_key "person_affiliations", "affiliations"
+  add_foreign_key "person_affiliations", "people"
+  add_foreign_key "person_locations", "locations"
+  add_foreign_key "person_locations", "people"
 end

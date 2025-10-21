@@ -1,13 +1,17 @@
+# frozen_string_literal: true
+
 class Person < ApplicationRecord
-  has_and_belongs_to_many :locations
-  has_and_belongs_to_many :affiliations
+  has_many :person_locations, dependent: :destroy
+  has_many :locations, through: :person_locations
+  has_many :person_affiliations, dependent: :destroy
+  has_many :affiliations, through: :person_affiliations
 
   def location_names
-    locations.pluck(:name).join(", ")
+    locations.map(&:name).join(", ")
   end
 
   def affiliation_names
-    affiliations.pluck(:name).join(", ")
+    affiliations.map(&:name).join(", ")
   end
 
   def name
