@@ -12,10 +12,6 @@ class CsvImporterService
     return { success: true, imported: 0, failed: 0, errors: [] } if @file.nil?
 
     begin
-      Person.destroy_all
-      Location.destroy_all
-      Affiliation.destroy_all
-
       CSV.foreach(@file, headers: true).with_index(1) do |row, row_number|
         import_row(row, row_number)
       end

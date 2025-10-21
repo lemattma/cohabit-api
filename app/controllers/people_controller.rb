@@ -1,6 +1,8 @@
 class PeopleController < ApplicationController
+  include Sortable
+
   def index
-    pagy, people = pagy(Person.includes(:locations, :affiliations))
+    pagy, people = pagy(apply_sorting(Person.includes(:locations, :affiliations)))
 
     # Get paginated people
     render json: {
@@ -11,4 +13,10 @@ class PeopleController < ApplicationController
       pagination: pagy.vars
     }
   end
+
+  private
+
+    def allowed_sort_fields
+      %w[first_name last_name species gender weapon vehicle]
+    end
 end

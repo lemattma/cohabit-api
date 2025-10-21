@@ -30,7 +30,7 @@ RSpec.describe CsvImporterService, type: :service do
         # Verify Darth Vader
         expect(darth_vader).not_to be_nil
         expect(darth_vader.species).to eq("Human")
-        expect(darth_vader.gender).to eq("male")
+        expect(darth_vader.gender).to eq("Male")
         expect(darth_vader.weapon).to eq("Lightsaber")
         expect(darth_vader.vehicle).to eq("Tiefighter")
         expect(darth_vader.locations.count).to eq(2)
@@ -44,7 +44,7 @@ RSpec.describe CsvImporterService, type: :service do
         expect(chewbacca.first_name).to eq("Chewbacca")
         expect(chewbacca.last_name).to be_nil
         expect(chewbacca.species).to eq("Wookie")
-        expect(chewbacca.gender).to eq("male")
+        expect(chewbacca.gender).to eq("Male")
         expect(chewbacca.weapon).to eq("Bowcaster")
         expect(chewbacca.vehicle).to eq("Millennium Falcon")
         expect(chewbacca.locations.count).to eq(1)
@@ -57,7 +57,7 @@ RSpec.describe CsvImporterService, type: :service do
         expect(yoda.first_name).to eq("Yoda")
         expect(yoda.last_name).to be_nil
         expect(yoda.species).to eq("Unknown")
-        expect(yoda.gender).to eq("female")
+        expect(yoda.gender).to eq("Female")
         expect(yoda.weapon).to eq("Lightsaber")
         expect(yoda.vehicle).to be_nil
         expect(yoda.locations.count).to eq(1)
@@ -70,7 +70,7 @@ RSpec.describe CsvImporterService, type: :service do
         # verify name with hyphen
         expect(obi_wan.first_name).to eq("Obi-Wan")
         expect(obi_wan.last_name).to eq("Kenobi")
-        expect(obi_wan.gender).to eq("male")
+        expect(obi_wan.gender).to eq("Male")
 
         # Verify locations were created
         expect(Location.count).to eq(5)
@@ -91,6 +91,7 @@ RSpec.describe CsvImporterService, type: :service do
 
         # Should not create duplicate locations
         death_star_locations = Location.where(name: "Death Star")
+
         expect(death_star_locations.count).to eq(1)
         expect(death_star_locations.first.id).to eq(existing_location.id)
       end

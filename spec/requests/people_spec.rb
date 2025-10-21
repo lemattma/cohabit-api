@@ -11,7 +11,9 @@ RSpec.describe "People", type: :request do
         get "/people"
 
         expect(response).to have_http_status(:ok)
-        expect(JSON.parse(response.body)).to eq([])
+        json_response = JSON.parse(response.body)
+        expect(json_response["data"]).to eq([])
+        expect(json_response["pagination"]).to be_present
       end
     end
 
@@ -53,11 +55,13 @@ RSpec.describe "People", type: :request do
 
         json_response = JSON.parse(response.body)
 
-        expect(json_response).to be_an(Array)
-        expect(json_response.length).to eq(2)
+        expect(json_response).to be_a(Hash)
+        expect(json_response["data"]).to be_an(Array)
+        expect(json_response["data"].length).to eq(2)
+        expect(json_response["pagination"]).to be_present
 
         # Check that the response includes the expected fields
-        expect(json_response.first).to eq(
+        expect(json_response["data"].first).to eq(
           "first_name" => "John",
           "last_name" => "Doe",
           "species" => "Human",
@@ -67,6 +71,52 @@ RSpec.describe "People", type: :request do
           "location_names" => "New York, San Francisco",
           "affiliation_names" => "Tech Corp, Startup Inc"
         )
+      end
+    end
+
+    context "with sorting" do
+      before do
+        Person.destroy_all
+        Person.create!(first_name: "Alice", last_name: "Smith", species: "Human", gender: "Female")
+        Person.create!(first_name: "Bob", last_name: "Johnson", species: "Elf", gender: "Male")
+        Person.create!(first_name: "Charlie", last_name: "Brown", species: "Dwarf", gender: "Male")
+      end
+
+      it "sorts by first_name ascending by default" do
+        get "/people?sortBy=first_name"
+
+        expect(response).to have_http_status(:ok)
+        json_response = JSON.parse(response.body)
+
+        expect(json_response["data"].map { |p| p["first_name"] }).to eq([ "Alice", "Bob", "Charlie" ])
+      end
+
+      it "sorts by first_name descending with minus prefix" do
+        get "/people?sortBy=-first_name"
+
+        expect(response).to have_http_status(:ok)
+        json_response = JSON.parse(response.body)
+
+        expect(json_response["data"].map { |p| p["first_name"] }).to eq([ "Charlie", "Bob", "Alice" ])
+      end
+
+      it "sorts by species ascending" do
+        get "/people?sortBy=species"
+
+        expect(response).to have_http_status(:ok)
+        json_response = JSON.parse(response.body)
+
+        expect(json_response["data"].map { |p| p["species"] }).to eq([ "Dwarf", "Elf", "Human" ])
+      end
+
+      it "ignores invalid sort fields" do
+        get "/people?sortBy=invalid_field"
+
+        expect(response).to have_http_status(:ok)
+        json_response = JSON.parse(response.body)
+
+        # Should return unsorted data (default order)
+        expect(json_response["data"].length).to eq(3)
       end
     end
   end
