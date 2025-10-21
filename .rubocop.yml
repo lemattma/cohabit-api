@@ -16,8 +16,8 @@ AllCops:
 Layout/IndentationWidth:
   Enabled: true
 
-# Layout/IndentationConsistency:
-#   Enabled: true
+Layout/IndentationConsistency:
+  Enabled: true
 
 Layout/MultilineMethodCallIndentation:
   Enabled: true
